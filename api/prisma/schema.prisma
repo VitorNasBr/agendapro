@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  PROFESSIONAL
+  CLIENT
+}
+
+enum AppointmentStatus {
+  AGENDADO
+  CONCLUIDO
+  CANCELADO
+  FALTOU
+}
+
+// quem criou o agendamento
+enum AppointmentSource {
+  PROFISSIONAL
+  CLIENTE
+}
+
+model User {
+  id           String   @id @default(uuid())
+  role         Role
+  name         String
+  email        String   @unique
+  phone        String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  // Campos só do profissional (nulos para cliente)
+  businessName String?
+  profession   String?
+  address      String?
+  about        String?
+  slug         String?  @unique
+  listed       Boolean  @default(true)
+  services     Service[]
+  clients      Client[]      @relation("ProfessionalClients")
+  appointments Appointment[] @relation("ProfessionalAppointments")
+  workingHours WorkingHour[]
+  // Do lado do cliente
+  clientLinks  Client[]      @relation("ClientUser")
+}
+
+model WorkingHour {
+  id        String  @id @default(uuid())
+  userId    String
+  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  weekday   Int // 0=domingo ... 6=sábado
+  startTime String? // "09:00"; null = fechado
+  endTime   String?
+
+  @@unique([userId, weekday])
+}
+
+model Service {
+  id              String        @id @default(uuid())
+  userId          String
+  user            User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name            String
+  durationMinutes Int
+  price           Decimal       @db.Decimal(10, 2)
+  active          Boolean       @default(true)
+  appointments    Appointment[]
+}
+
+// cliente NA CARTEIRA de um profissional
+model Client {
+  id             String        @id @default(uuid())
+  professionalId String
+  professional   User          @relation("ProfessionalClients", fields: [professionalId], references: [id], onDelete: Cascade)
+  userId         String?
+  user           User?         @relation("ClientUser", fields: [userId], references: [id])
+  name           String
+  phone          String
+  notes          String?
+  appointments   Appointment[]
+  createdAt      DateTime      @default(now())
+
+  @@unique([professionalId, phone])
+}
+
+model Appointment {
+  id             String            @id @default(uuid())
+  professionalId String
+  professional   User              @relation("ProfessionalAppointments", fields: [professionalId], references: [id], onDelete: Cascade)
+  clientId       String
+  client         Client            @relation(fields: [clientId], references: [id])
+  serviceId      String
+  service        Service           @relation(fields: [serviceId], references: [id])
+  startsAt       DateTime
+  endsAt         DateTime
+  price          Decimal           @db.Decimal(10, 2)
+  status         AppointmentStatus @default(AGENDADO)
+  source         AppointmentSource @default(PROFISSIONAL)
+  notes          String?
+  createdAt      DateTime          @default(now())
+
+  @@index([professionalId, startsAt])
+}
