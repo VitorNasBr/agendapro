@@ -124,7 +124,11 @@ O seed também cria mais 2 profissionais (Studio Ana Unhas e Clínica Pele Bela,
 
 ## Prints do app
 
-As capturas do app rodando ficam em [`docs/screenshots/`](docs/screenshots).
+| Agenda do dia (profissional) | Novo atendimento | Resumo do mês | Agendar (cliente) |
+|---|---|---|---|
+| <img src="docs/screenshots/p1-agenda.png" width="200" alt="Agenda do dia"> | <img src="docs/screenshots/p2-novo-atendimento.png" width="200" alt="Novo atendimento"> | <img src="docs/screenshots/p7-resumo.png" width="200" alt="Resumo do mês"> | <img src="docs/screenshots/c3-agendar.png" width="200" alt="Agendar"> |
+
+Todas as 20 telas: [`docs/screenshots/`](docs/screenshots).
 
 ## Fora do escopo desta versão
 
