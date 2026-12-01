@@ -17,3 +17,9 @@ Decisões que o plano não cobria, registradas em uma linha cada.
 - `/me/bookings?upcoming=true` = `AGENDADO` com início no futuro; `false` = todo o resto (histórico).
 - Os testes de integração usam o banco `agendapro_test` no mesmo Postgres do Docker.
 - O seed apaga os dados existentes e recria tudo com datas relativas ao dia em que roda.
+- No Flutter 3.50 o Material saiu do SDK para o pacote `material_ui`; o app importa `package:material_ui/material_ui.dart` (e as traduções `GlobalMaterialLocalizations` dele).
+- `ProviderScope` sem novas tentativas automáticas (`retry` nulo), para o erro aparecer logo com o botão "Tentar novamente".
+- Telas abertas a partir de outra aba (ex.: "Agendar" no detalhe do cliente) são empilhadas com `Navigator.push`, para não trocar a aba da barra inferior.
+- Na remarcação, o horário atual do próprio atendimento aparece como ocupado na grade (a API de horários livres não exclui o atendimento sendo remarcado).
+- "Último" atendimento na lista de clientes considera só atendimentos já passados e não cancelados.
+- No lugar das fotos (fora do escopo) o app usa avatar com as iniciais; o logo do protótipo virou um ícone de calendário.

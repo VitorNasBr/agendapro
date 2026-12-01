@@ -51,7 +51,8 @@ export async function clientRoutes(app: FastifyInstance) {
         orderBy: { name: 'asc' },
         include: {
           appointments: {
-            where: { status: { not: 'CANCELADO' } },
+            // Última visita: o atendimento mais recente que já aconteceu.
+            where: { status: { not: 'CANCELADO' }, startsAt: { lte: new Date() } },
             orderBy: { startsAt: 'desc' },
             take: 1,
             select: { startsAt: true },
