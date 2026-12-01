@@ -1,17 +1,19 @@
-# agendapro
+# AgendaPro – app Flutter
 
-A new Flutter project.
+App mobile do AgendaPro. Veja o [README principal](../README.md) para o projeto completo.
 
-## Getting Started
+```bash
+flutter pub get
+flutter run --dart-define=API_URL=http://10.0.2.2:3333
+flutter analyze
+flutter test
+```
 
-This project is a starting point for a Flutter application.
+Estrutura de `lib/`:
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- `core/` – cliente HTTP, sessão, rotas (redirect por perfil), tema e formatadores pt-BR
+- `models/` – modelos lidos da API
+- `services/` – chamadas à API (profissional e cliente)
+- `providers/` – estado com Riverpod
+- `features/auth`, `features/professional`, `features/client` – telas
+- `widgets/` – componentes compartilhados (faixa da semana, grade de horários, estados de carregando/erro/vazio)
