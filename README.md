@@ -28,11 +28,11 @@ No cadastro o usuário escolhe "Profissional" ou "Cliente"; depois do login o ap
 
 | Nome | RA |
 |---|---|
-| [PREENCHER] | [PREENCHER] |
-| [PREENCHER] | [PREENCHER] |
-| [PREENCHER] | [PREENCHER] |
-| [PREENCHER] | [PREENCHER] |
-| [PREENCHER] | [PREENCHER] |
+| Ana Luiza Lourenço da Silva | 817978-5 |
+| Arthur Rodrigues da Silva | 817844-0 |
+| Giovanna de Oliveira Tamos | 816435-9 |
+| Raphael Ramos Carneiro | 818427-4 |
+| Vitor Medina do Nascimento | 817325-1 |
 
 ## Requisitos atendidos
 
