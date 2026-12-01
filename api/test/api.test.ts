@@ -107,6 +107,11 @@ describe('autenticação e perfis', () => {
     expect(res.status).toBe(409);
   });
 
+  it('token de usuário que não existe mais é 401', async () => {
+    const ghost = app.jwt.sign({ sub: '00000000-0000-0000-0000-000000000000', role: 'CLIENT' });
+    expect((await call('GET', '/me', ghost)).status).toBe(401);
+  });
+
   it('sem token é 401', async () => {
     expect((await call('GET', '/services')).status).toBe(401);
     expect((await call('GET', '/me')).status).toBe(401);

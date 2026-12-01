@@ -1,5 +1,6 @@
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { AppError, forbidden } from '../lib/errors';
+import { prisma } from '../lib/prisma';
 
 export type Role = 'PROFESSIONAL' | 'CLIENT';
 
@@ -10,12 +11,17 @@ declare module '@fastify/jwt' {
   }
 }
 
+const SESSION_INVALID = 'Sessão expirada ou inválida, faça login novamente';
+
 export async function authenticate(request: FastifyRequest) {
   try {
     await request.jwtVerify();
   } catch {
-    throw new AppError(401, 'Sessão expirada ou inválida, faça login novamente');
+    throw new AppError(401, SESSION_INVALID);
   }
+  // Token válido de um usuário que não existe mais (ex.: banco recriado pelo seed).
+  const exists = await prisma.user.findUnique({ where: { id: request.user.sub }, select: { id: true } });
+  if (!exists) throw new AppError(401, SESSION_INVALID);
 }
 
 export async function requireProfessional(request: FastifyRequest, _reply: FastifyReply) {
